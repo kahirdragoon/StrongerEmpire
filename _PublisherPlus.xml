@@ -3,6 +3,7 @@
   <Excluded>
     <exclude>.claude</exclude>
     <exclude>.git</exclude>
+    <exclude>.kilo</exclude>
     <exclude>.vs</exclude>
     <exclude>About\BionicSupportStellic.png</exclude>
     <exclude>About\BionicSupportStellicRaw.png</exclude>
@@ -16,7 +17,10 @@
     <exclude>About\PreviewWithText.png</exclude>
     <exclude>About\Settings.png</exclude>
     <exclude>changelog.txt</exclude>
+    <exclude>CLAUDE.md</exclude>
     <exclude>Debug</exclude>
+    <exclude>LICENSE</exclude>
+    <exclude>Mods\VRE-Hussar\Debug</exclude>
     <exclude>Source</exclude>
     <exclude>todo &amp; ideas.txt</exclude>
   </Excluded>
