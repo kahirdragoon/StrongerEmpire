@@ -5,6 +5,7 @@
     <packageId>kahirDragoon.strongerempire</packageId>
     <supportedVersions>
         <li>1.6</li>
+        <li>1.7</li>
     </supportedVersions>
     <modVersion>1.4.2</modVersion>
     <url>https://github.com/kahirdragoon/StrongerEmpire</url>

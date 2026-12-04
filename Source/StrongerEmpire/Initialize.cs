@@ -13,7 +13,7 @@ namespace StrongerEmpire
         static Initialize()
         {
             var harmony = new Harmony(ModName);
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(Initialize).Assembly);
 
             PawnKindModificator.MultiplyCombatPower();
             BiocodedImplants.AddComps();

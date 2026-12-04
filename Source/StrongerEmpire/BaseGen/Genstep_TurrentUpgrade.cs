@@ -23,8 +23,7 @@ public class Genstep_TurrentUpgrade : GenStep
         if (chargeTurretDef == null && chargeRailgunDef == null)
             return;
         
-        MapGenerator.TryGetVar("SettlementRect", out CellRect settlementRect);
-        if (settlementRect == null || settlementRect.IsEmpty)
+        if (!MapGenerator.TryGetVar("SettlementRect", out CellRect settlementRect) || settlementRect.IsEmpty)
             if (!MapGenerator.TryGetVar("RectOfInterest", out settlementRect))
                 return;
 

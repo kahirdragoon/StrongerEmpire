@@ -13,7 +13,7 @@ namespace StrongerEmpire.Biotech
         static Initialize()
         {
             var harmony = new Harmony(ModName);
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(Initialize).Assembly);
 
             TotalGenepool.genepools.Add("biotech", new Genepool { ModId = "biotech", ProCombatGenes = BiotechGenePool.ProCombatGenes, MetaIncreasingGenes = BiotechGenePool.MetaReducingGenes });
         }
