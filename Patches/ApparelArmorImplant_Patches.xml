@@ -94,7 +94,7 @@
         </value>
     </Operation>
 
-    <!-- <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
+    <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
         <xpath>Defs/ThingDef[defName="Apparel_ArmorLocust"]/comps</xpath>
         <value>
             <li Class="StrongerEmpire.CompProperties_JumpPackAI">
@@ -104,11 +104,21 @@
         </value>
     </Operation>
 
-    <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty">
-        <xpath>Defs/ThingDef[defName="Apparel_ArmorLocust"]</xpath>
-        <value>
-            <tickerType>Normal</tickerType>
-        </value>
-    </Operation> -->
+    <!-- Worn apparel only gets CompTick with tickerType Normal. Unlike the jump pack, vanilla locust armor has none -->
+    <Operation Class="PatchOperationConditional" MayRequire="Ludeon.RimWorld.Royalty">
+        <xpath>Defs/ThingDef[defName="Apparel_ArmorLocust"]/tickerType</xpath>
+        <match Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="Apparel_ArmorLocust"]/tickerType</xpath>
+            <value>
+                <tickerType>Normal</tickerType>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Apparel_ArmorLocust"]</xpath>
+            <value>
+                <tickerType>Normal</tickerType>
+            </value>
+        </nomatch>
+    </Operation>
 
 </Patch>

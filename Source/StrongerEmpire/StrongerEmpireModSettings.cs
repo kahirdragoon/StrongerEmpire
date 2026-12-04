@@ -42,6 +42,10 @@ namespace StrongerEmpire
         public const float combatPowerMultiplicatorDefault = 1f;
         public float combatPowerMultiplicator = combatPowerMultiplicatorDefault;
 
+        // Settlement defenders
+        public const float settlementDefenderPointsMultiplierDefault = 3f;
+        public float settlementDefenderPointsMultiplier = settlementDefenderPointsMultiplierDefault;
+
         // Jump pack AI
         public bool enableJumpPackAI = true;
 
@@ -65,6 +69,8 @@ namespace StrongerEmpire
             Scribe_Values.Look(ref uniqueWeaponSpawnChance, "uniqueWeaponSpawnChance", uniqueWeaponSpawnChanceDefault);
 
             Scribe_Values.Look(ref combatPowerMultiplicator, "combatPowerMultiplicator", combatPowerMultiplicatorDefault);
+
+            Scribe_Values.Look(ref settlementDefenderPointsMultiplier, "settlementDefenderPointsMultiplier", settlementDefenderPointsMultiplierDefault);
 
             Scribe_Values.Look(ref enableJumpPackAI, "enableJumpPackAI", true);
 

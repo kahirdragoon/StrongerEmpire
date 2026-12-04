@@ -16,6 +16,7 @@ namespace StrongerEmpire
             harmony.PatchAll();
 
             PawnKindModificator.MultiplyCombatPower();
+            BiocodedImplants.AddComps();
         }
     }
 }

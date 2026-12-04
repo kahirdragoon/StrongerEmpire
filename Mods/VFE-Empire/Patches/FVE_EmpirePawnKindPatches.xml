@@ -178,7 +178,7 @@
                 <li>StrengthEnhancer</li>
                 <li>Synthmarrow</li>
                 <li>LTS_PrestigeSubdermalArmour</li>
-                <li>LTS_ShoulderChargeTurret</li>
+                <li MayRequire="oskarpotocki.vanillafactionsexpanded.core">LTS_ShoulderChargeTurret</li>
                 <li>CranialInsulation</li>
                 <li>EltexAdornments</li>
                 <li>NeuralHeatsink</li>

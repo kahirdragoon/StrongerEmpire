@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  <PawnKindDef Abstract="True" Name="EmpireFighterLocust" ParentName="ImperialFighterBase">
+    <maxGenerationAge>40</maxGenerationAge>
+    <combatPower>150</combatPower>
+    <weaponMoney>2000~3000</weaponMoney>
+    <apparelRequired>
+      <li>Apparel_ArmorLocust</li>
+      <li>Apparel_ArmorHelmetRecon</li>
+    </apparelRequired>
+    <apparelColor>(250,250,250)</apparelColor>
+    <techHediffsTags>
+      <li>Advanced</li>
+      <li>ImplantEmpireCommon</li>
+    </techHediffsTags>
+    <techHediffsRequired>
+      <li>BionicLeg</li>
+      <li>BionicLeg</li>
+    </techHediffsRequired>
+    <startingHediffs>
+      <li>
+        <def>GoJuiceHigh</def>
+      </li>
+    </startingHediffs>
+    <initialWillRange>3~5</initialWillRange>
+    <initialResistanceRange>12~20</initialResistanceRange>
+    <specificApparelRequirements Inherit="False">
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+      </li>
+      <li>
+        <bodyPartGroup>Legs</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+      </li>
+    </specificApparelRequirements>
+    <itemQuality>Excellent</itemQuality>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <xenotypeSet>
+      <xenotypeChances>
+        <Neanderthal MayRequire="Ludeon.RimWorld.Biotech">0.03</Neanderthal>
+        <Hussar MayRequire="Ludeon.RimWorld.Biotech">0.4</Hussar>
+        <Genie MayRequire="Ludeon.RimWorld.Biotech">0.03</Genie>
+      </xenotypeChances>
+    </xenotypeSet>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="EmpireFighterLocust">
+    <defName>SE_Empire_Fighter_Dragoon</defName>
+    <label>dragoon</label>
+    <weaponTags>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~15</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="EmpireFighterLocust">
+    <defName>SE_Empire_Fighter_Lancer</defName>
+    <label>lancer</label>
+    <apparelRequired>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
+    <weaponTags>
+      <li>UltratechMelee</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>10~15</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+</Defs>

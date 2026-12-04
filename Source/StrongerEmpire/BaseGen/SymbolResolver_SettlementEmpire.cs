@@ -1,10 +1,6 @@
 ﻿using RimWorld;
 using RimWorld.BaseGen;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using RimWorld.Planet;
 
 namespace StrongerEmpire;
 
@@ -19,6 +15,17 @@ public class SymbolResolver_SettlementEmpire : SymbolResolver
 
     public override void Resolve(ResolveParams rp)
     {
+        // Only real Empire settlements get more defenders. Outposts and quest sites keep their own points
+        // (they set settlementPawnGroupPoints, pawnGroupMakerParams or sitePart).
+        if (rp.settlementPawnGroupPoints == null
+            && rp.pawnGroupMakerParams == null
+            && rp.sitePart == null
+            && BaseGen.globalSettings.map?.Parent is Settlement)
+        {
+            rp.settlementPawnGroupPoints = SymbolResolver_Settlement.DefaultPawnsPoints.RandomInRange
+                * StrongerEmpireMod.settings.settlementDefenderPointsMultiplier;
+        }
+
         BaseGen.symbolStack.Push("settlement", rp);
         BaseGen_GlobalSettingsEmpire.EmpireSettlementResolved = true;
         BaseGen.symbolStack.Push("empire_cannondefense", rp);

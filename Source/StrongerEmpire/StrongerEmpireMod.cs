@@ -32,6 +32,9 @@ public class StrongerEmpireMod : Mod
         DocombatPowerMultiplicatorSettings(listing);
         listing.GapLine();
 
+        DoSettlementDefenderSettings(listing);
+        listing.GapLine();
+
         DoMilitaryTrainingSettings(listing);
         listing.GapLine();
 
@@ -133,6 +136,14 @@ public class StrongerEmpireMod : Mod
         listing.Label($"Combat Power Multiplicator: {settings.combatPowerMultiplicator}");
         // Slider (0.1 to 10, step of 0.5)
         settings.combatPowerMultiplicator = Mathf.Round(listing.Slider(settings.combatPowerMultiplicator, 0.1f, 10f) / 0.1f) * 0.1f;
+    }
+
+    private void DoSettlementDefenderSettings(Listing_Standard listing)
+    {
+        listing.Label($"Settlement defender points multiplier: {settings.settlementDefenderPointsMultiplier:0.0}x",
+            tooltip: "Multiplies the points used to generate the defenders of Empire settlements (vanilla: 1150-1600). Applies to newly generated settlement maps only, not to outposts or quest sites.");
+        // Slider (1 to 10, step of 0.1)
+        settings.settlementDefenderPointsMultiplier = Mathf.Round(listing.Slider(settings.settlementDefenderPointsMultiplier, 1f, 10f) / 0.1f) * 0.1f;
     }
 
     public override string SettingsCategory()

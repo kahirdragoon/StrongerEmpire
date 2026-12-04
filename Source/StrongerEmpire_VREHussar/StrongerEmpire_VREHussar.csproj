@@ -8,6 +8,9 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Configurations>Debug;Release;1.6</Configurations>
+    <!-- Project references don't pass Private=false on, so StrongerEmpire.dll would be copied here through
+         the Biotech reference and loaded twice. Reference it directly below instead. -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='1.6|AnyCPU'">
     <Optimize>True</Optimize>
@@ -20,6 +23,9 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\StrongerEmpire\StrongerEmpire.csproj">
+      <Private>false</Private>
+    </ProjectReference>
     <ProjectReference Include="..\StrongerEmpire_Biotech\StrongerEmpire_Biotech.csproj">
       <Private>false</Private>
     </ProjectReference>

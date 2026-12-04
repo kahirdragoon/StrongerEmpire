@@ -108,6 +108,24 @@
         </value>
     </Operation>
 
+    <!-- Implants removed from Empire pawns drop biocoded to them, see BiocodedImplants.cs -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[(@Name="ImperialFighterBase" or @Name="RoyalBase" or @Name="EmpireCommonerBase") and not(modExtensions)]</xpath>
+        <success>Always</success>
+        <value>
+            <modExtensions />
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[@Name="ImperialFighterBase" or @Name="RoyalBase" or @Name="EmpireCommonerBase"]/modExtensions</xpath>
+        <value>
+            <li Class="StrongerEmpire.BiocodedImplantsExtension">
+                <biocodeImplantChance>1</biocodeImplantChance>
+            </li>
+        </value>
+    </Operation>
+
     <!-- Trooper -->
 
     <Operation Class="PatchOperationAttributeSet">
@@ -154,6 +172,15 @@
                     <bodyPartGroup>UpperHead</bodyPartGroup>
                     <requiredTag>IndustrialMilitaryAdvanced</requiredTag>
                 </li>
+                <!-- Generated before apparelRequired, so the shield belt is skipped when the jump pack takes the belt slot -->
+                <li>
+                    <alternateTagChoices>
+                        <li>
+                            <tag>PackJump</tag>
+                            <chance>0.5</chance>
+                        </li>
+                    </alternateTagChoices>
+                </li>
             </specificApparelRequirements>
         </value>
     </Operation>
@@ -162,31 +189,6 @@
         <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion"]</xpath>
         <value>
             <techHediffsMoney>4000~9000</techHediffsMoney>
-        </value>
-    </Operation>
-
-    <Operation Class="PatchOperationRemove">
-        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion"]/apparelRequired/li[.="Apparel_ShieldBelt"]</xpath>
-    </Operation>
-
-    <Operation Class="PatchOperationAdd">
-        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion"]</xpath>
-        <value>
-            <specificApparelRequirements>
-                <li>
-                    <bodyPartGroup>Waist</bodyPartGroup>
-                    <alternateTagChoices>
-                        <li>
-                            <tag>PackJump</tag>
-                            <chance>0.5</chance>
-                        </li>
-                        <li>
-                            <tag>Empire_ShieldBelt</tag>
-                            <chance>1</chance>
-                        </li>
-                    </alternateTagChoices>
-                </li>
-            </specificApparelRequirements>
         </value>
     </Operation>
 
@@ -380,11 +382,12 @@
         <value>EmpireFighterStellicGuardRanged</value>
     </Operation>
 
-    <!-- Empire Fighter StellicGuard Ranged -->
+    <!-- Empire Fighter StellicGuard Melee -->
 
     <Operation Class="PatchOperationAttributeSet">
         <xpath>Defs/PawnKindDef[defName="Empire_Fighter_StellicGuardMelee"]</xpath>
         <attribute>Name</attribute>
         <value>EmpireFighterStellicGuardMelee</value>
     </Operation>
+
 </Patch>

@@ -1,36 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-    
-    <!-- Champion -->
 
-    <!-- <Operation Class="PatchOperationAdd">
-        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion"]/apparelRequired</xpath>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion" or defName="Empire_Fighter_CataphractMelee"]/specificApparelRequirements/li[alternateTagChoices/li/tag="PackJump"]</xpath>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Champion" or defName="Empire_Fighter_CataphractMelee"]/apparelRequired</xpath>
         <value>
             <li>Apparel_PackJump</li>
         </value>
-    </Operation> -->
+    </Operation>
 
-    <!-- Cataphract -->
-    <!-- <Operation Class="PatchOperationAdd">
-        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_Cataphract"]/apparelRequired</xpath>
-        <value>
-            <li>Apparel_PackJump</li>
-        </value>
-    </Operation> -->
-
-    <!-- <Operation Class="PatchOperationAdd">
-        <xpath>Defs/PawnKindDef[defName="Empire_Fighter_CataphractMelee"]/apparelRequired</xpath>
-        <value>
-            <li>Apparel_PackJump</li>
-        </value>
-    </Operation> -->
-
-    <!-- Stellic Guard -->
-
-    <!-- <Operation Class="PatchOperationAdd">
-        <xpath>Defs/PawnKindDef[@Name="StellicGuardBase"]/apparelRequired</xpath>
-        <value>
-            <li>Apparel_PackJump</li>
-        </value>
-    </Operation> -->
 </Patch>

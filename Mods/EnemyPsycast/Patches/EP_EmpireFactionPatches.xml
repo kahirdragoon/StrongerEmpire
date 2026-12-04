@@ -13,7 +13,7 @@
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/FactionDef[defName="Empire"]/pawnGroupMakers/li[kindDef="Settlement"]/options</xpath>
         <value>
-            <Empire_Fighter_Psycaster_Settlement>0.3</Empire_Fighter_Psycaster_Settlement>
+            <Empire_Fighter_Psycaster>0.3</Empire_Fighter_Psycaster>
         </value>
     </Operation>
 </Patch>

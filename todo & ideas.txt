@@ -3,7 +3,9 @@
 . change majority of soldiers to clone soldiers
 - support for Vehicle Raid Framework
 - give empire sophian styles
-- rework gene Distribution -> pawn hunter gene spawner
+- rework gene Distribution 
+    -> pawn hunter gene spawner
+    -> always add fast runner to locust raiders
 - tiered raids?
 - fix warckaset color to be white
 - locust armor wearing raider

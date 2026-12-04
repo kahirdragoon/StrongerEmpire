@@ -4,6 +4,20 @@
 #Todos
 # patch VPE psycaster with bionics
 
+1.4.2
+- implants Empire pawns are generated with drop biocoded when removed
+- removed the cheaper settlement defender pawnkinds. Empire settlements now get more defender points instead (new setting, default 3x).
+  Fixes quest sites of other mods (e.g. VFE Deserters) and Empire outposts being overcrowded. Old saves convert the removed pawnkinds automatically.
+- new Empire raid type (about 1 in 10 raids): locust raiders (dragoons with spacer guns, lancers with ultratech melee weapons and shield belts) in locust armor
+- non-player pawns in locust armor use its jump like jump packs
+- Champions and melee Cataphracts get a jump pack 50% of the time, otherwise a shield belt
+- with Packs Are Not Belts, Champions and melee Cataphracts always get a jump pack in addition to their shield belt
+
+1.4.1
+- fix trying to add shoulder turrets without VFE being active
+- make biocoding patch check of biocodable comp is already added before trying to add it
+- non-player pawns use their jump packs: melee pawns jump at enemies, ranged pawns jump away from close enemies, fleeing pawns jump away (can be turned off in the settings)
+
 1.4
 - warcasket pawns
 - correctly prevent hediffs that are detrimental to caombat from spawning
