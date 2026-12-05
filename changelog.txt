@@ -4,6 +4,9 @@
 #Todos
 # patch VPE psycaster with bionics
 
+1.4.3
+- fixed error during save with biocoded implants
+
 1.4.2
 - implants Empire pawns are generated with drop biocoded when removed
 - removed the cheaper settlement defender pawnkinds. Empire settlements now get more defender points instead (new setting, default 3x).

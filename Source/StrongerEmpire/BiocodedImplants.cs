@@ -30,7 +30,11 @@ public class CompBiocodeImplants : ThingComp
     {
         if (Scribe.mode == LoadSaveMode.Saving)
         {
-            List<Hediff> hediffs = ((Pawn)parent).health.hediffSet.hediffs;
+            List<Hediff> hediffs = (parent as Pawn)?.health?.hediffSet?.hediffs;
+            if (hediffs == null)
+                return;
+
+
             biocodedHediffs.RemoveWhere(id => !hediffs.Any(x => x.loadID == id));
 
             // Don't write an empty node for every humanlike pawn
@@ -57,7 +61,8 @@ public static class BiocodedImplants
             def.comps.Add(new CompProperties_Biocodable());
         }
 
-        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading.Where(x => x.race?.Humanlike == true))
+        // Corpse defs share the race's RaceProperties, so check the thing class too
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading.Where(x => x.race?.Humanlike == true && typeof(Pawn).IsAssignableFrom(x.thingClass)))
         {
             if (!def.HasComp<CompBiocodeImplants>())
                 def.comps.Add(new CompProperties(typeof(CompBiocodeImplants)));
