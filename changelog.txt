@@ -4,6 +4,10 @@
 #Todos
 # patch VPE psycaster with bionics
 
+1.4.4
+- biocoded implants can be toggled in the mod settings
+- fixed the VRE Hussar gene setting not being saved
+
 1.4.3
 - fixed error during save with biocoded implants
 

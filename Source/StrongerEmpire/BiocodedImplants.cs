@@ -71,6 +71,9 @@ public static class BiocodedImplants
 
     internal static void Notify_PawnGenerated(Pawn pawn)
     {
+        if (!StrongerEmpireMod.settings.enableBiocodedImplants)
+            return;
+
         float chance = pawn?.kindDef?.GetModExtension<BiocodedImplantsExtension>()?.biocodeImplantChance ?? 0f;
         if (chance <= 0f || pawn.GetComp<CompBiocodeImplants>() is not CompBiocodeImplants comp)
             return;

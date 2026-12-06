@@ -44,6 +44,9 @@ public class StrongerEmpireMod : Mod
         DoUnwaveringLoyalSettings(listing);
         listing.GapLine();
 
+        DoBiocodedImplantSettings(listing);
+        listing.GapLine();
+
         if (ModsConfig.RoyaltyActive)
         {
             DoJumpPackAISettings(listing);
@@ -116,6 +119,12 @@ public class StrongerEmpireMod : Mod
     private void DoUnwaveringLoyalSettings(Listing_Standard listing)
     {
         listing.CheckboxLabeled("Make all empire pawns unwaveringly loyal", ref settings.enableUnwaveringlyLoyalSoldiers);
+    }
+
+    private void DoBiocodedImplantSettings(Listing_Standard listing)
+    {
+        listing.CheckboxLabeled("Enable biocoded implants", ref settings.enableBiocodedImplants,
+            "Implants removed from Empire pawns drop biocoded to them and can only be installed in their original owner. Applies to newly generated pawns only; implants that are already biocoded stay biocoded.");
     }
 
     private void DoUniqueWeaponSettings(Listing_Standard listing)

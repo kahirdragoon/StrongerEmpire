@@ -49,6 +49,9 @@ namespace StrongerEmpire
         // Jump pack AI
         public bool enableJumpPackAI = true;
 
+        // Biocoded implants
+        public bool enableBiocodedImplants = true;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref enableGeneModification, "enableGeneModification", true);
@@ -56,7 +59,7 @@ namespace StrongerEmpire
             Scribe_Values.Look(ref geneModificationRaidPointStep, "geneModificationPointThreshold", GeneModificationPointThresholdDefault);
             Scribe_Values.Look(ref genesAddedperStep, "genesAddedperStep", 2);
             Scribe_Values.Look(ref enableBiotechGeneSupport, "enableBiotechGeneSupport", true);
-            Scribe_Values.Look(ref enableBiotechGeneSupport, "enableVREHussarGeneSupport", true);
+            Scribe_Values.Look(ref enableVREHussarGeneSupport, "enableVREHussarGeneSupport", true);
 
             Scribe_Values.Look(ref enableLuciferiumInfusion, "enableLuciferiumInfusion", true);
             Scribe_Values.Look(ref luciferiumRaidPointsThreshold, "luciferiumRaidPointsThreshold", luciferiumRaidPointsThresholdDefault);
@@ -73,6 +76,8 @@ namespace StrongerEmpire
             Scribe_Values.Look(ref settlementDefenderPointsMultiplier, "settlementDefenderPointsMultiplier", settlementDefenderPointsMultiplierDefault);
 
             Scribe_Values.Look(ref enableJumpPackAI, "enableJumpPackAI", true);
+
+            Scribe_Values.Look(ref enableBiocodedImplants, "enableBiocodedImplants", true);
 
             base.ExposeData();
         }
