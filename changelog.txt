@@ -4,6 +4,9 @@
 #Todos
 # patch VPE psycaster with bionics
 
+1.4.5
+- Empire raiders no longer flee as a group when part of them is downed
+
 1.4.4
 - biocoded implants can be toggled in the mod settings
 - fixed the VRE Hussar gene setting not being saved

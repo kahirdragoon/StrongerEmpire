@@ -45,4 +45,22 @@
             </li>
         </value>
     </Operation>
+
+    <!-- Empire groups never panic-flee as a group when part of them is downed (Lord adds the PanicFlee toil only if autoFlee).
+         Conditional so it doesn't create a duplicate node if another mod already set autoFlee. -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/FactionDef[defName="Empire"]/autoFlee</xpath>
+        <match Class="PatchOperationReplace">
+            <xpath>Defs/FactionDef[defName="Empire"]/autoFlee</xpath>
+            <value>
+                <autoFlee>false</autoFlee>
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/FactionDef[defName="Empire"]</xpath>
+            <value>
+                <autoFlee>false</autoFlee>
+            </value>
+        </nomatch>
+    </Operation>
 </Patch>
